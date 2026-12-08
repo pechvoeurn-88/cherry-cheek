@@ -10,16 +10,16 @@ COPY package*.json ./
 # Install dependencies
 RUN npm ci
 
-# Copy source code
+# Copy project files
 COPY . .
 
 # Build React application
 RUN npm run build
 
-# Serve stage
+# Production stage
 FROM nginx:alpine
 
-# Copy build files to Nginx
+# Copy built files to Nginx
 COPY --from=build /app/dist /usr/share/nginx/html
 
 # Copy Nginx configuration
